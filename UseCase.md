@@ -1,4 +1,4 @@
-![](https://github.com/moevm/nosql2018-google_calendar/blob/master/usecase2.PNG)
+![](https://github.com/moevm/nosql2018-google_calendar/blob/master/usecase3.png)
     
 # Сценарии использования
 1. При запуске Web приложения отображается экран 1.
