@@ -11,7 +11,7 @@
   * EData: "DataFormat" - дата и время окончания мероприятия
   * Organizer: "something@gmail.com" - email
   * Visitors:
-    * name: "something@gmail.com" - email
+    * email: "something@gmail.com" - email
 ## Оценка удельного объема информации, хранимой в модели
 ### Описание типов используемых данных и объем занимаемой памяти
 * id_: (Object ID)
