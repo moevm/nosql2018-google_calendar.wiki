@@ -37,9 +37,9 @@
 ### Удельный объем используемых данных
 ## Запросы к модели, с помощью которых реализуются сценарии использования
 ### Гистограмма организованные мероприятия (экран 5)
-db.users.find({email:"myemail@gmail.com"}) - находим _id 
-db.events.find({user_id: "_id", organizer: "myemail@gmail.com"}).count() - подсчет организованных мероприятий
-db.events.find({user_id: "_id").count() - подсчет всего мероприятий
+* db.users.find({email:"myemail@gmail.com"}) - находим _id 
+* db.events.find({user_id: "_id", organizer: "myemail@gmail.com"}).count() - подсчет организованных мероприятий
+* db.events.find({user_id: "_id").count() - подсчет всего мероприятий
 ###
 # Реляционная модель данных
 ## Графическое представление модели данных
