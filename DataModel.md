@@ -100,7 +100,7 @@ S = 2 058 370 байт
 
 `where user's_calendar.[_id_summury]=Event.[_id_summury])`    
 
-`group by visitors_e-mail    `  
+`group by Organiser    `  
 
 `order by valueCount desc`
 # Сравнение моделей
