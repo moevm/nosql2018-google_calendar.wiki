@@ -21,20 +21,31 @@
 ## Оценка удельного объема информации, хранимой в модели
 ### Описание типов используемых данных и объем занимаемой памяти
 1 Коллекция users  
-* _id: (Object ID)
-* email: (String)
+* _id: (Object ID) - 12 байт
+* email: (String) - 32 байта
 
 2 Коллекция events
-* _id: (Object ID)
-* user_id: (String) 
-* summary: (String) 
-* dtstart: (Date) 
-* dtend: (Date)
-* location: (String)
-* organizer: (String) 
-* visitors: (Array of String)
-  * email: (String) 
+* _id: (Object ID) - 12 байт
+* user_id: (String) - 32 байт 
+* summary: (String) - 32 байт
+* dtstart: (Date) - 8 байт
+* dtend: (Date) - 8 байт 
+* location: (String) - 32 байт
+* organizer: (String) - 32 байт
+* visitors: (Array of String) 
+  * email: (String) - 32 байт
 ### Удельный объем используемых данных
+ * Пусть совокупность полей ("_id","email") занимает n памяти, m - количество пользователей;
+       совокупность полей ("_id","user_id","summary","dtstart","dtend","location","organizer","visitors") занимает k 
+       памяти, p – количество мероприятий 
+ * Тогда при условии того, что:
+   *  n  = (32+12) байт
+   *  среднее количество пользователей m = 10 
+   *  k = (12+32+32+8+8+32+32+32*f)байт, где f = 5 – среднее количество visitor
+   *  среднее количество мероприятий  p = 700  
+ * Тогда хранение данных будет занимать
+   * S=S1+S2=m×n+k×p=10×44+316×700=440+221200=221640 (байт)
+
 ## Запросы к модели, с помощью которых реализуются сценарии использования
 ### Гистограмма организованные мероприятия (экран 5)
 * db.users.find({email:"myemail@gmail.com"}) - находим _id 
