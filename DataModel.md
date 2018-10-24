@@ -87,14 +87,14 @@ S = 2 058 370 байт
 ## Запросы к модели, с помощью которых реализуются сценарии использования
 * Подсчет того, сколько раз человек был приглашен на мероприятия   
 
-`select top 1 count(visitors_e-mail ) as valueCount, visitors_e-mail from Visitors  `  
+`select top 3 count(visitors_e-mail ) as valueCount, visitors_e-mail from Visitors  `  
 
 `group by visitors_e-mail    `  
 
 `order by valueCount desc`
 * Подсчет того, кто чаще всех организовывал мероприятия  
 
-`select top 1 count(Organiser) as valueCount, visitors_e-mail from  `   
+`select top 3 count(Organiser) as valueCount, Organiser from  `   
 
 `(select user's_calendar.[_id_summury], Event.organiser from user's_calendar, Event`   
 
@@ -103,6 +103,24 @@ S = 2 058 370 байт
 `group by Organiser    `  
 
 `order by valueCount desc`
+* Подсчет количества мероприятий, где пользователь был организатором  
+
+`select count(table1.Organiser) from `
+
+`(select user's_calendar.[_id_summury], Event.organiser as table1 from user's_calendar, Event`   
+
+`where user's_calendar.[_id_summury]=Event.[_id_summury])`   
+
+`where table1.Organiser = user.e-mail`
+
+`group by table1.organiser`
+* Подсчет количества приглашений на мероприятия
+
+`select count(visitors.visitors_e-mail) from visitors `  
+
+`where visitors.visitors_e-mail = user.e-mail`
+
+`group by  visitors.visitors_e-mail`
 # Сравнение моделей
 ## Удельный объем информации
 ## Запросы при отдельных юзкейсах
