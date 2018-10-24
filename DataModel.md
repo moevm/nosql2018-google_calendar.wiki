@@ -63,6 +63,7 @@
 ### User's_calendar (ключ)
 * _id - длинное целое
 * _id_summury - длинное целое
+Ключом является данная пара значений
 ### Event
 * _id_summury - длинное целое
 * Place - varchar(100)
@@ -81,9 +82,27 @@
 * Event
 (4+10+10+100+25)* m * p = 1 043 000 байт
 * Visitors
-(25+4) * m * p * f= 1 015 000 байт
+(25+4) * m * p * f = 1 015 000 байт
 S = 2 058 370 байт
 ## Запросы к модели, с помощью которых реализуются сценарии использования
+* Подсчет того, сколько раз человек был приглашен на мероприятия   
+
+`select top 1 count(visitors_e-mail ) as valueCount, visitors_e-mail from Visitors  `  
+
+`group by visitors_e-mail    `  
+
+`order by valueCount desc`
+* Подсчет того, кто чаще всех организовывал мероприятия  
+
+`select top 1 count(Organiser) as valueCount, visitors_e-mail from  `   
+
+`(select user's_calendar.[_id_summury], Event.organiser from user's_calendar, Event`   
+
+`where user's_calendar.[_id_summury]=Event.[_id_summury])`    
+
+`group by visitors_e-mail    `  
+
+`order by valueCount desc`
 # Сравнение моделей
 ## Удельный объем информации
 ## Запросы при отдельных юзкейсах
