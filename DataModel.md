@@ -61,24 +61,24 @@
 * _id_calendar - длинное целое (ключ)
 * e-mail - varchar(25)
 ### User's_calendar (ключ)
-*_id - длинное целое
-*_id_summury - длинное целое
+* _id - длинное целое
+* _id_summury - длинное целое
 ### Event
-*_id_summury - длинное целое
-*Place - varchar(100)
-*Sdata - дата/время 
-*Edata - дата/время
-*Organiser - varchar(25)
+* _id_summury - длинное целое
+* Place - varchar(100)
+* Sdata - дата/время 
+* Edata - дата/время
+* Organiser - varchar(25)
 ### Visitors
-*_id_summury - длинное цело  (ключ)
-*visitors_e-mail - varchar(25)
+* _id_summury - длинное цело  (ключ)
+* visitors_e-mail - varchar(25)
 ## Оценка удельного объема информации, хранимой в модели
 Пусть m = 10 - количество пользователей, p = 700 - количество мероприятий, f = 5 - количество посетителей.
-*User
+* User
 (25+4)*m = 290 байт
 * User's_calendar 
 (4+4)*m = 80 байт
-*Event
+* Event
 (4+10+10+100+25)*m*p = 1 043 000 байт
 * Visitors
 (25+4)*m*p*f= 1 015 000 байт
