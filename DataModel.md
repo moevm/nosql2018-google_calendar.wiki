@@ -51,7 +51,10 @@
 * db.users.find({email:"myemail@gmail.com"}) - находим _id 
 * db.events.find({user_id: "_id", organizer: "myemail@gmail.com"}).count() - подсчет организованных мероприятий
 * db.events.find({user_id: "_id").count() - подсчет всего мероприятий
-###
+### Cвободное время (экран 6)
+* db.users.find({email:"myemail@gmail.com"}) - находим _id 
+* db.events.find({user_id: "_id", dtend:{"$gt" : ISODate("2015-06-17 10:03:46.000Z")}, dtstart:{"$lt" : ISODate("2015-06-17 10:03:46.000Z")}}).sort({"dtstart": 1}) - в ISODate подаем дату НАЧАЛА выбранную пользователем
+* db.events.aggregate([ {$match:{ dtstart:{ $gte: ISODate("2015-06-17 10:03:46.000Z"), $lte: ISODate("2019-11-10 00:00:00.000Z") } } },{$sort:{dtstart:1}}])-в ISODate подаем дату НАЧАЛА и КОНЦА выбранную пользователем
 # Реляционная модель данных
 ## Графическое представление модели данных
 ![](https://github.com/moevm/nosql2018-google_calendar/blob/master/rel.model.png)      
