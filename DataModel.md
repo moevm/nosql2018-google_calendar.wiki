@@ -95,7 +95,7 @@ S = 2 058 370 байт
 `group by visitors_e-mail    `  
 
 `order by valueCount desc`
-* Подсчет того, кто чаще всех организовывал мероприятия  
+* Подсчет того, кто чаще всех организовывал мероприятия: сложность O(N^3)  
 
 `select top 3 count(Organiser) as valueCount, Organiser from  `   
 
