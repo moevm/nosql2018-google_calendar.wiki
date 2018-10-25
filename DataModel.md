@@ -124,15 +124,7 @@ S = 2 058 370 байт
 `where visitors.visitors_e-mail = user.e-mail`
 
 `gro`up by  visitors.visitors_e-mail``
-`* Синхронизация с другом`
-Запросы на добавление календаря друга:
-`insert id_calendar, email IN User`  
 
-`insert ... IN User's_calendar`
-
-`insert ... IN Event`  
-
-`insert ... IN Visitors`
 # Сравнение моделей
 * Запросы на mongodb-языке являются более громоздкими, чем на языке SQL. 
 * При равных параметрах удельный объем NoSQL - модели будет занимать много меньше места, благодаря отсутствию дублирования информации. 
