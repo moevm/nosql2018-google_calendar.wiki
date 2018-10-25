@@ -123,7 +123,7 @@ S = 2 058 370 байт
 
 `where visitors.visitors_e-mail = user.e-mail`
 
-`gro`up by  visitors.visitors_e-mail``
+`group by  visitors.visitors_e-mail`
 
 # Сравнение моделей
 * Запросы на mongodb-языке являются более громоздкими, чем на языке SQL. 
