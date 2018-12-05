@@ -55,7 +55,7 @@
 
 # Реляционная модель данных
 ## Графическое представление модели данных
-![](https://github.com/moevm/nosql2018-google_calendar/blob/master/rel.model.png)      
+![](https://github.com/moevm/nosql2018-google_calendar/blob/master/img/rel.model.png)      
 ## Описание назначений коллекций, типов данных и сущностей
 Реляционная модель бд состоит из следующих таблиц:
 ### User:
