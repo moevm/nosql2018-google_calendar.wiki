@@ -21,8 +21,8 @@ mongodb
 1. Клонируйте репозиторий.
 2. Запустите базу данных
 
-`sudo service mongod start`
+  `sudo service mongod start`
 
 3. Выполните скрипт start-python.sh
 
-`sudo ./start-python.sh`
+  `sudo ./start-python.sh`
